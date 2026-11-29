@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Helliege — Official 3-Chapter Preview | By Moonised</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cinzel for epic mythic headers, Plus Jakarta Sans for clean reading, JetBrains Mono for MN metrics & lore codes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            void: '#05060a',
+            abyss: '#0a0d16',
+            obsidian: '#101422',
+            mythic: {
+              DEFAULT: '#10b981',
+              light: '#34d399',
+              dark: '#059669',
+            },
+            cosmic: {
+              DEFAULT: '#3b82f6',
+              light: '#60a5fa',
+            },
+            chaos: {
+              DEFAULT: '#ef4444',
+              dark: '#991b1b',
+              glow: '#dc2626',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --aura-primary: #10b981;
+      --aura-secondary: #3b82f6;
+      --aura-glow: rgba(16, 185, 129, 0.28);
+      --aura-border: rgba(16, 185, 129, 0.25);
+      --aura-bg-tint: rgba(16, 185, 129, 0.06);
+    }
+
+    body.chaos-mode {
+      --aura-primary: #ef4444;
+      --aura-secondary: #991b1b;
+      --aura-glow: rgba(239, 68, 68, 0.32);
+      --aura-border: rgba(239, 68, 68, 0.35);
+      --aura-bg-tint: rgba(239, 68, 68, 0.08);
+    }
+
+    body {
+      background-color: #05060a;
+      color: #e2e8f0;
+      overflow-x: hidden;
+      transition: background-color 0.7s ease;
+    }
+
+    /* Dynamic Aura Utilities */
+    .aura-text {
+      color: var(--aura-primary);
+      transition: color 0.6s ease;
+    }
+
+    .aura-border {
+      border-color: var(--aura-border);
+      transition: border-color 0.6s ease, box-shadow 0.6s ease;
+    }
+
+    .aura-glow-box {
+      box-shadow: 0 0 35px -5px var(--aura-glow);
+      transition: box-shadow 0.6s ease, border-color 0.6s ease;
+    }
+
+    .aura-card {
+      background: linear-gradient(145deg, rgba(16, 20, 34, 0.85), rgba(8, 10, 18, 0.92));
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .aura-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--aura-border);
+      box-shadow: 0 12px 32px -8px var(--aura-glow);
+    }
+
+    /* Animated Eye of the Saviour SVG */
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 0.65; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    @keyframes slowRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes reverseRotate {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes slitBreathe {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(0.78); }
+    }
+
+    .eye-outer-ring {
+      transform-origin: center;
+      animation: slowRotate 28s linear infinite;
+    }
+
+    .eye-inner-ring {
+      transform-origin: center;
+      animation: reverseRotate 18s linear infinite;
+    }
+
+    .eye-pulse {
+      transform-origin: center;
+      animation: pulseRing 3.6s ease-in-out infinite;
+    }
+
+    .eye-pupil-slit {
+      transform-origin: center;
+      animation: slitBreathe 3.2s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05060a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--aura-primary);
+    }
+
+    /* Glass Nav */
+    .glass-nav {
+      background: rgba(5, 6, 10, 0.78);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Ambient Nebula Glow */
+    .nebula-backdrop {
+      background: radial-gradient(circle at 50% 18%, var(--aura-glow) 0%, rgba(59, 130, 246, 0.08) 38%, rgba(5, 6, 10, 0) 70%);
+      transition: background 0.8s ease;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Interactive Starfield & Mythic/Chaos Particle Canvas -->
+  <canvas id="cosmos-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Navigation Bar -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div id="nav-emblem" class="w-8 h-8 rounded-full border aura-border flex items-center justify-center bg-obsidian/80 shadow-inner">
+          <span id="nav-symbol" class="font-mono text-xs font-bold aura-text">◉</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold tracking-widest text-sm sm:text-base text-white group-hover:opacity-90 transition">THE HELLIEGE</span>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Preview • Vol. I</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#cronica" class="hover:text-white transition">Crónica (Cap. I–III)</a>
+        <a href="#personajes" class="hover:text-white transition">Personajes</a>
+        <a href="#codice" class="hover:text-white transition">Códice & Glosario</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Quick State Toggle -->
+        <button id="nav-toggle-btn" onclick="toggleEyeState()" title="Alternar estado de The Eye of the Saviour"
+          class="px-3 py-1.5 rounded-full text-xs font-mono border aura-border bg-obsidian/90 hover:bg-white/5 transition flex items-center gap-1.5 cursor-pointer">
+          <span id="nav-state-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="nav-state-label" class="hidden sm:inline text-slate-200">Mythic Eye</span>
+        </button>
+
+        <!-- Wattpad Direct Link -->
+        <a href="https://www.wattpad.com/story/412482920-the-helliege-preview" target="_blank" rel="noopener noreferrer"
+          class="px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-400 hover:to-amber-500 shadow-lg shadow-orange-950/50 transition flex items-center gap-1.5">
+          <span>Leer en Wattpad</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="relative min-h-screen flex flex-col justify-center items-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 z-10 nebula-backdrop">
+    <div class="max-w-5xl mx-auto text-center flex flex-col items-center">
+      
+      <!-- Verified Metadata Pill -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full border aura-border bg-obsidian/80 text-xs font-mono text-slate-300 mb-6 shadow-lg">
+        <span class="aura-text font-semibold">BY MOONISED</span>
+        <span class="text-slate-600">•</span>
+        <span>8 AÑOS DE WORLDBUILDING</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-amber-400">PREVIEW OFICIAL CONCLUIDA (3 CAPÍTULOS)</span>
+      </div>
+
+      <!-- Interactive Central Emblem: The Eye of the Saviour / Chaos Brand -->
+      <div class="relative my-4 sm:my-6 flex flex-col items-center">
+        <div id="eye-container" onclick="toggleEyeState()" role="button" tabindex="0" aria-label="Alternar energía de The Eye of the Saviour"
+          class="relative w-44 h-44 sm:w-56 sm:h-56 flex items-center justify-center cursor-pointer group select-none">
+          
+          <!-- Ambient Backlight -->
+          <div id="eye-backlight" class="absolute inset-4 rounded-full blur-2xl bg-emerald-500/30 transition-colors duration-700"></div>
+
+          <!-- SVG Emblem -->
+          <svg id="saviour-eye-svg" viewBox="0 0 240 240" class="w-full h-full relative z-10 drop-shadow-2xl">
+            <defs>
+              <radialGradient id="irisGradMythic" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#a7f3d0" />
+                <stop offset="45%" stop-color="#10b981" />
+                <stop offset="85%" stop-color="#065f46" />
+                <stop offset="100%" stop-color="#022c22" />
+              </radialGradient>
+              <radialGradient id="irisGradChaos" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fecaca" />
+                <stop offset="45%" stop-color="#ef4444" />
+                <stop offset="85%" stop-color="#991b1b" />
+                <stop offset="100%" stop-color="#450a0a" />
+              </radialGradient>
+            </defs>
+
+            <!-- Outer Runic Ring -->
+            <g class="eye-outer-ring">
+              <circle cx="120" cy="120" r="108" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 8" class="aura-text opacity-50" />
+              <circle cx="120" cy="120" r="98" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="28 14 4 14" class="aura-text opacity-75" />
+            </g>
+
+            <!-- Inner Geometric Ring -->
+            <g class="eye-inner-ring">
+              <polygon points="120,26 201,167 39,167" fill="none" stroke="currentColor" stroke-width="1" class="aura-text opacity-35" />
+              <polygon points="120,214 201,73 39,73" fill="none" stroke="currentColor" stroke-width="1" class="aura-text opacity-35" />
+            </g>
+
+            <!-- Eye Sclera / Almond Frame -->
+            <g class="eye-pulse">
+              <path d="M 32 120 Q 120 48 208 120 Q 120 192 32 120 Z" fill="#070a12" stroke="currentColor" stroke-width="2.5" class="aura-text" />
+              
+              <!-- Iris -->
+              <circle id="eye-iris" cx="120" cy="120" r="36" fill="url(#irisGradMythic)" />
+              <circle cx="120" cy="120" r="36" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1" />
+
+              <!-- Reptilian / Lizard-like Vertical Pupil (Mythic Mode) -->
+              <ellipse id="mythic-pupil" cx="120" cy="120" rx="6.5" ry="27" fill="#030712" class="eye-pupil-slit transition-opacity duration-500" />
+              
+              <!-- Brand of Chaos Symbol ⊗ (Chaos Mode) -->
+              <g id="chaos-brand-group" class="opacity-0 transition-opacity duration-500">
+                <circle cx="120" cy="120" r="22" fill="none" stroke="#1f0505" stroke-width="4" />
+                <line x1="104" y1="104" x2="136" y2="136" stroke="#1f0505" stroke-width="4" stroke-linecap="round" />
+                <line x1="136" y1="104" x2="104" y2="136" stroke="#1f0505" stroke-width="4" stroke-linecap="round" />
+              </g>
+
+              <!-- Specular Light Catch -->
+              <circle cx="109" cy="108" r="4" fill="#ffffff" fill-opacity="0.85" />
+              <circle cx="132" cy="129" r="2" fill="#ffffff" fill-opacity="0.5" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Interactive State Switcher Pill -->
+        <div class="mt-2 flex flex-col items-center gap-1.5">
+          <button onclick="toggleEyeState()"
+            class="px-4 py-1.5 rounded-full text-xs font-mono border aura-border bg-obsidian/90 hover:bg-white/10 transition flex items-center gap-2 cursor-pointer shadow-md">
+            <i data-lucide="eye" class="w-3.5 h-3.5 aura-text"></i>
+            <span id="hero-eye-status" class="text-slate-200">Estado: <strong class="aura-text">The Eye of the Saviour (Mythical Energy)</strong></span>
+            <span class="text-slate-500">| Clic para alternar</span>
+          </button>
+          <p id="hero-eye-caption" class="text-xs text-slate-400 italic max-w-md">
+            «Núcleo mítico divino legado a Anthon Deleux en el año 1523; capaz de producir miles de millones de unidades de Mythical Navitas (MN).»
+          </p>
+        </div>
+      </div>
+
+      <!-- Main Title -->
+      <h1 class="font-display font-black text-4xl sm:text-6xl md:text-7xl tracking-wider text-white mt-2 drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
+        THE HELLIEGE
+      </h1>
+      <p class="font-display text-base sm:text-xl md:text-2xl tracking-[0.22em] uppercase aura-text mt-2 font-semibold">
+        Volume I — Official 3-Chapter Preview
+      </p>
+
+      <!-- Synopsis grounded strictly in the 3 chapters -->
+      <p class="mt-6 max-w-3xl text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed font-light">
+        En el planeta <strong class="text-white font-medium">Vanmar</strong>, <strong class="text-white font-medium">Saint Deleux</strong> —el Quinto Helliege y portador de <em>The Eye of the Saviour</em>— despierta sin recuerdos tras sobrevivir a un enfrentamiento contra un <em>World Devourer</em>. Mientras su abuelo inmortal <strong class="text-white font-medium">Dexor</strong> y su leal compañero <strong class="text-white font-medium">Engel Nakamura</strong> intentan restaurar su memoria, una verdad oculta sobre el origen de la bestia amenaza con desatar la corrupción del Caos desde el interior mismo del Ojo.
+      </p>
+
+      <!-- Incantation Quote from Chapter 1 -->
+      <div class="mt-5 px-5 py-2.5 rounded-xl bg-obsidian/70 border border-white/10 font-mono text-xs sm:text-sm text-slate-300 tracking-wide">
+        <span class="text-slate-500 mr-2">// Resonancia en Gardmund:</span>
+        <span class="aura-text font-semibold italic">«Vuushaerin Ultrum Eshtum Helliege!»</span>
+      </div>
+
+      <!-- Primary CTAs -->
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+        <a href="https://www.wattpad.com/story/412482920-the-helliege-preview" target="_blank" rel="noopener noreferrer"
+          class="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-400 hover:to-amber-500 shadow-xl shadow-orange-950/50 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+          <i data-lucide="book-open" class="w-5 h-5"></i>
+          <span>Leer los 3 Capítulos en Wattpad</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+
+        <a href="#cronica"
+          class="w-full sm:w-auto px-7 py-4 rounded-xl font-semibold text-sm sm:text-base text-slate-200 bg-obsidian/90 border aura-border hover:bg-white/5 transition flex items-center justify-center gap-2">
+          <i data-lucide="scroll-text" class="w-5 h-5 aura-text"></i>
+          <span>Explorar Archivo del Preview</span>
+        </a>
+      </div>
+
+      <!-- Quick Verified Anchor Stats -->
+      <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-4xl">
+        <div class="p-3.5 rounded-xl bg-obsidian/70 border border-white/5 text-center">
+          <div class="font-display font-bold text-lg sm:text-xl text-white">Capítulos I–III</div>
+          <div class="text-xs text-slate-400 mt-0.5">Preview Concluida</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-obsidian/70 border border-white/5 text-center">
+          <div class="font-display font-bold text-lg sm:text-xl aura-text">Vanmar & Gardmund</div>
+          <div class="text-xs text-slate-400 mt-0.5">Escenarios del Vol. I</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-obsidian/70 border border-white/5 text-center">
+          <div class="font-display font-bold text-lg sm:text-xl text-blue-400">26 Horas / Día</div>
+          <div class="text-xs text-slate-400 mt-0.5">Ciclos A.C. y P.C.</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-obsidian/70 border border-white/5 text-center">
+          <div class="font-display font-bold text-lg sm:text-xl text-amber-400">Año 1523</div>
+          <div class="text-xs text-slate-400 mt-0.5">Anthon Deleux, 1er Helliege</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: CRÓNICA DE LOS 3 CAPÍTULOS -->
+  <section id="cronica" class="relative py-20 px-4 sm:px-6 lg:px-8 z-10 border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto reveal">
+        <span class="font-mono text-xs uppercase tracking-[0.25em] aura-text">Estructura del Preview Oficial</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white mt-2">Crónica de los Tres Capítulos</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          Resumen fiel de los acontecimientos narrados en los primeros tres capítulos publicados por Moonised, sin spoilers externos ni añadidos fuera del texto.
+        </p>
+      </div>
+
+      <!-- Chapter Selector Tabs -->
+      <div class="mt-10 flex flex-wrap justify-center gap-3 reveal">
+        <button onclick="selectChapter(1)" id="tab-ch-1"
+          class="chapter-tab px-5 py-3 rounded-xl font-display font-semibold text-sm border aura-border bg-obsidian text-white shadow-lg transition cursor-pointer flex items-center gap-2">
+          <span class="font-mono text-xs aura-text">01</span>
+          <span>First Chapter: El Linaje Deleux</span>
+        </button>
+        <button onclick="selectChapter(2)" id="tab-ch-2"
+          class="chapter-tab px-5 py-3 rounded-xl font-display font-semibold text-sm border border-white/10 bg-obsidian/50 text-slate-400 hover:text-white transition cursor-pointer flex items-center gap-2">
+          <span class="font-mono text-xs text-slate-500">02</span>
+          <span>Chapter 2: El Ojo y Red</span>
+        </button>
+        <button onclick="selectChapter(3)" id="tab-ch-3"
+          class="chapter-tab px-5 py-3 rounded-xl font-display font-semibold text-sm border border-white/10 bg-obsidian/50 text-slate-400 hover:text-white transition cursor-pointer flex items-center gap-2">
+          <span class="font-mono text-xs text-slate-500">03</span>
+          <span>Chapter 3 (Extended): Engel</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Chapter Detail Card -->
+      <div id="chapter-display" class="mt-8 aura-card rounded-2xl p-6 sm:p-10 border aura-border reveal">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: ARCHIVO DE PERSONAJES -->
+  <section id="personajes" class="relative py-20 px-4 sm:px-6 lg:px-8 z-10 border-t border-white/5 bg-abyss/40">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto reveal">
+        <span class="font-mono text-xs uppercase tracking-[0.25em] aura-text">Dramatis Personae</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white mt-2">Archivo de Personajes</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          Figuras principales, aliados de <em>The Facility</em> y entidades históricas confirmadas dentro de los capítulos 1 al 3. Haz clic en cualquier ficha para inspeccionar su registro completo.
+        </p>
+      </div>
+
+      <!-- Role Filter Pills -->
+      <div class="mt-8 flex flex-wrap justify-center gap-2 sm:gap-3 reveal">
+        <button onclick="filterCharacters('all')" data-filter="all" class="char-filter-btn px-4 py-2 rounded-full text-xs font-mono border aura-border bg-obsidian text-white cursor-pointer transition">Todos (12)</button>
+        <button onclick="filterCharacters('inner-circle')" data-filter="inner-circle" class="char-filter-btn px-4 py-2 rounded-full text-xs font-mono border border-white/10 bg-obsidian/50 text-slate-400 hover:text-white cursor-pointer transition">Círculo de Saint</button>
+        <button onclick="filterCharacters('factions')" data-filter="factions" class="char-filter-btn px-4 py-2 rounded-full text-xs font-mono border border-white/10 bg-obsidian/50 text-slate-400 hover:text-white cursor-pointer transition">Facciones & Caos</button>
+        <button onclick="filterCharacters('lore-figures')" data-filter="lore-figures" class="char-filter-btn px-4 py-2 rounded-full text-xs font-mono border border-white/10 bg-obsidian/50 text-slate-400 hover:text-white cursor-pointer transition">Historia & Pasado</button>
+      </div>
+
+      <!-- Characters Grid -->
+      <div id="characters-grid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: CÓDICE DEL UNIVERSO & GLOSARIO OFICIAL -->
+  <section id="codice" class="relative py-20 px-4 sm:px-6 lg:px-8 z-10 border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto reveal">
+        <span class="font-mono text-xs uppercase tracking-[0.25em] aura-text">Enciclopedia Verificada</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white mt-2">Códice del Universo & Glosario</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          Cosmología, reliquias míticas, geografía de Vanmar y las <em>Author's Notes and Glossary</em> incluidas al cierre del Capítulo 3.
+        </p>
+      </div>
+
+      <!-- Search & Category Filters -->
+      <div class="mt-8 flex flex-col md:flex-row items-center justify-between gap-4 reveal">
+        <div class="relative w-full md:w-80">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="lore-search" type="text" oninput="renderLore()" placeholder="Buscar término (ej. Skarnell, MN, Vanmar)..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-obsidian border border-white/10 focus:border-emerald-500 focus:outline-none text-sm text-white placeholder-slate-500" />
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2">
+          <button onclick="setLoreCategory('all')" data-lore-cat="all" class="lore-cat-btn px-3.5 py-2 rounded-xl text-xs font-mono border aura-border bg-obsidian text-white cursor-pointer transition">Todo el Códice</button>
+          <button onclick="setLoreCategory('cosmology')" data-lore-cat="cosmology" class="lore-cat-btn px-3.5 py-2 rounded-xl text-xs font-mono border border-white/10 bg-obsidian/50 text-slate-400 hover:text-white cursor-pointer transition">Energías & Cosmología</button>
+          <button onclick="setLoreCategory('relics')" data-lore-cat="relics" class="lore-cat-btn px-3.5 py-2 rounded-xl text-xs font-mono border border-white/10 bg-obsidian/50 text-slate-400 hover:text-white cursor-pointer transition">Reliquias & Tecnología</button>
+          <button onclick="setLoreCategory('world')" data-lore-cat="world" class="lore-cat-btn px-3.5 py-2 rounded-xl text-xs font-mono border border-white/10 bg-obsidian/50 text-slate-400 hover:text-white cursor-pointer transition">Mundos, Tiempo & Glosario</button>
+        </div>
+      </div>
+
+      <!-- Lore Entries Grid -->
+      <div id="lore-grid" class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5 reveal">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL WATTPAD CALL TO ACTION & FOOTER -->
+  <footer class="relative py-20 px-4 sm:px-6 lg:px-8 z-10 border-t border-white/10 bg-gradient-to-b from-void to-abyss">
+    <div class="max-w-4xl mx-auto text-center reveal">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-300 text-xs font-mono mb-4">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        <span>PREVIEW OFICIAL DE 3 CAPÍTULOS DISPONIBLE</span>
+      </div>
+
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">
+        Adéntrate en la historia completa en Wattpad
+      </h2>
+      <p class="mt-4 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        Lee cada escena, diálogo y batalla del Volumen I tal como fue escrita por <strong class="text-white">Moonised</strong> tras 8 años construyendo el universo de <em>The Helliege</em>.
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="https://www.wattpad.com/story/412482920-the-helliege-preview" target="_blank" rel="noopener noreferrer"
+          class="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-base text-white bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-400 hover:to-amber-500 shadow-xl shadow-orange-950/60 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+          <i data-lucide="book-open-check" class="w-5 h-5"></i>
+          <span>Abrir The Helliege (Preview) en Wattpad</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+
+        <button onclick="copyWattpadLink()"
+          class="w-full sm:w-auto px-6 py-4 rounded-xl font-mono text-xs sm:text-sm text-slate-300 bg-obsidian border border-white/10 hover:border-white/25 transition flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="copy" class="w-4 h-4 aura-text"></i>
+          <span id="copy-btn-text">Copiar enlace de Wattpad</span>
+        </button>
+      </div>
+
+      <div class="mt-14 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div>
+          <span class="font-display font-semibold text-slate-300">THE HELLIEGE</span> — Obra original de <span class="text-slate-300">Moonised</span>.
+        </div>
+        <div class="font-mono">
+          Archivo basado exclusivamente en los Capítulos I, II y III del Preview Oficial.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CHARACTER DETAIL MODAL -->
+  <div id="char-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md" onclick="closeModalOnBackdrop(event)">
+    <div class="relative w-full max-w-2xl rounded-2xl bg-obsidian border aura-border p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button onclick="closeCharModal()" aria-label="Cerrar ficha"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white transition cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="char-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toast-msg" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 px-4 py-3 rounded-xl bg-obsidian border aura-border text-sm text-white shadow-2xl flex items-center gap-2.5">
+    <i data-lucide="check-circle-2" class="w-4 h-4 aura-text"></i>
+    <span id="toast-text">Enlace copiado al portapapeles</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // VERIFIED DATA FROM THE 3 CHAPTERS OF "THE HELLIEGE" BY MOONISED
+    // Zero invented facts, stats, or external lore.
+    // =========================================================================
+
+    const chaptersData = {
+      1: {
+        number: "Capítulo I",
+        subtitle: "The Helliege – First Chapter, Volume I",
+        title: "El Despertar y el Origen del Linaje Deleux",
+        pov: "Saint Deleux",
+        locations: ["Paisaje inicial", "The Facility", "Gardmund (Recuerdo)", "Vacío Cósmico (Visión)"],
+        quote: "«Being the first one, long before Saint in the current timeline, Anthon was branded… The Helliege.»",
+        summary: "Saint Deleux se desploma agotado y con las puntas de los dedos sangrando en una mañana fría, hasta que una figura misteriosa montada en una criatura similar a un caimán del tamaño de un caballo lo rescata. Despierta en una sala blanca tecnológica donde un brazo robótico lo escanea y su ojo verde luminiscente palpita al ritmo de su respiración, pero ha perdido por completo la memoria.",
+        beats: [
+          {
+            heading: "La Mesa Redonda en The Facility",
+            text: "Al bajar al vestíbulo, Saint conoce a quienes dicen ser su círculo más cercano: Dexor Deleux (su supuesto abuelo de apariencia de ~28 años), Engel Nakamura (espadachín de cabello blanco y mejor amigo), Aenanthe (sargento con capa y gema incrustada), Vercetti (líder de la Human Crisis Division) y Kasant (líder militar de los Sovereigns of Ultra-Space). Al no recordarlos, Saint libera un estallido involuntario de fuerza que estrella a Engel contra la pared."
+          },
+          {
+            heading: "La Cápsula de Krieger Industries y la Caída de Gardmund",
+            text: "Tras ser sedado e introducido en una cápsula blanca llena de fluido púrpura brillante para restaurar sus recuerdos, Saint revive la destrucción de su planeta natal, Gardmund —el primer mundo colonizado fuera del sistema solar humano— a manos de un colosal World Devourer marcado con el símbolo del Caos (⊗) que pronunció: «Vuushaerin Ultrum Eshtum Helliege!». Su padre herido, Leonard Deleux, lo puso a salvo dentro de una cápsula criogénica rumbo a Vanmar."
+          },
+          {
+            heading: "El Mito de Deity y Anthon Deleux (Año 1523)",
+            text: "Sumergido en el fluido púrpura, Saint comprende el origen del cosmos: Deity, una deidad omnipresente capaz de crear pero no de destruir, dio origen a Oeden (Arquitecto del Espacio) y Aegen (Arquitecto del Tiempo), y luego creó la Chaos Energy junto a dos Arquitectos del Caos. Cuando el Segundo Arquitecto del Caos se rebeló y desató monstruos y devoradores de mundos, Deity forjó la Mythical Energy y eligió en el año terrestre 1523 al alma más pura de la humanidad: Anthon Deleux, entregándole el núcleo divino llamado The Eye of the Saviour y convirtiéndolo en el primer Helliege."
+          }
+        ]
+      },
+      2: {
+        number: "Capítulo II",
+        subtitle: "The Helliege - Chapter 2, Volume I",
+        title: "El Ojo del Salvador y la Verdad sobre Red",
+        pov: "Saint Deleux",
+        locations: ["Sala de Cápsulas (The Facility)", "Pasillos de Metal Mítico", "Sala de Reuniones"],
+        quote: "«Why did the Eye… Why didn’t the Eye warn me?»",
+        summary: "Saint emerge completamente seco de la cápsula de fluido púrpura. Aunque aún no recuerda los rostros de sus aliados, acepta su identidad como el Quinto Helliege cuando The Eye of the Saviour se comunica telepáticamente con él por primera vez tras un ensordecedor sonido de campana metálica.",
+        beats: [
+          {
+            heading: "El Segundo Cerebro Mántico",
+            text: "Mientras camina con Dexor y Engel hacia la sala de juntas, The Eye of the Saviour analiza los muros hechos de metal mítico especial y cables de energía verde. A pesar del dolor de cabeza inicial, Saint logra filtrar el flujo de información y asume la responsabilidad que pesa sobre sus hombros."
+          },
+          {
+            heading: "La Revelación de Aenanthe y el Sacrificio de Red",
+            text: "Ante las exigencias de Kasant sobre la batalla reciente, Aenanthe revela que presenció el conflicto mediante su hechicería: Saint derrotó al World Devourer y lo absorbió en forma de polvo carmesí dentro de su ojo. Más devastador aún, Engel y Aenanthe confirman que el World Devourer era Red, un antiguo amigo íntimo de Saint que ocultaba desde su nacimiento una Marca del Caos."
+          },
+          {
+            heading: "La Detonación Carmesí",
+            text: "Kasant acuerda vigilar los sectores del Caos antes de marcharse. A solas con su círculo íntimo, Saint cuestiona por qué el Ojo no le advirtió sobre Red. En ese instante, The Eye of the Saviour estalla en un resplandor cegador; Engel despliega un escudo cristalino con su espada parlante y Dexor activa su barrera personal, justo antes de que ambos ojos de Saint se tornen rojo sangre y una explosión de energía carmesí devaste la sala."
+          }
+        ]
+      },
+      3: {
+        number: "Capítulo III (Extended Chapter)",
+        subtitle: "The Helliege - Chapter 3, Volume I",
+        title: "Engel y el Asedio de Hammerland",
+        pov: "Engel Nakamura",
+        locations: ["Ruinas de The Facility", "Hemfell & The Mytherine", "Hammerland (Hammercity)", "Templo Subterráneo"],
+        quote: "«If a World Devourer is ever trapped alongside a Helliege, the Helliege always wins.»",
+        summary: "Tras la explosión, Engel despierta entre los escombros de The Facility y descubre a Saint poseído por un aura carmesí de World Devourer. Incapaz de ejecutar a su mentor con su espada Skarnell, Engel cae inconsciente y revive su origen en The Land of Swords antes de liderar la batalla para salvar a Saint.",
+        beats: [
+          {
+            heading: "El Pasado en The Land of Swords y el Asedio de Hammerland",
+            text: "En una región de Vanmar donde la energía mítica suprime la electricidad y la pólvora —y los días duran 26 horas divididas en ciclos A.C. y P.C.—, el joven Engel fue emboscado tras acudir a una cita en la taberna The Mytherine de Hemfell y esclavizado por un tirano vendado portador de la espada Garumedelle. Obligado a marchar en el brutal Siege of Hammerland (donde la hechicera Janelle masacró inocentes), Engel desertó y cayó a un templo subterráneo."
+          },
+          {
+            heading: "El Vínculo con Skarnell y el Encuentro con Saint",
+            text: "En la bóveda subterránea, una de las Siete Armas Míticas —la espada negra de dos metros Skarnell— eligió a Engel, borrando de la existencia a los mercenarios que lo perseguían pero quemando su cuerpo con billones de unidades de energía mítica. Saint Deleux descendió como un meteoro, estabilizó el flujo con The Eye of the Saviour y juntos liberaron Hammerland."
+          },
+          {
+            heading: "Contención, Purificación y el Secreto de Dexor",
+            text: "De vuelta en el presente, Aenanthe lanza 'Shot to the Stars', Vercetti rompe su Sacred Artifact para multiplicar su fuerza cien mil veces, y Engel resiste el impacto del World Devourer hasta que Dexor y Aenanthe ejecutan un 'Atomic Shot' y lo capturan con una red de Metalmythique. Al recordar su lazo con Engel, Saint purifica el Caos de su interior. Dexor confiesa entonces que todo Helliege está destinado biológicamente a absorber un World Devourer para desbloquear las evoluciones latentes del Ojo, mientras Engel lleva a Saint volando a más de Mach 13 hacia Headquarters."
+          }
+        ]
+      }
+    };
+
+    const charactersData = [
+      {
+        id: "saint",
+        name: "Saint Deleux",
+        title: "El Quinto Helliege (The Fifth Helliege)",
+        category: "inner-circle",
+        badge: "Protagonista",
+        accent: "emerald",
+        origin: "Gardmund (Residente actual en Vanmar)",
+        artifact: "The Eye of the Saviour (Ojo derecho)",
+        shortDesc: "Portador del núcleo mítico divino heredado del linaje Deleux. Despierta con amnesia tras derrotar y absorber al World Devourer Red.",
+        details: [
+          "Nacido en Gardmund, hijo de Leonard Deleux y descendiente directo de Anthon Deleux (1523).",
+          "Su ojo derecho alberga The Eye of the Saviour, que actúa como un segundo cerebro mántico capaz de analizar la materia y estabilizar millones de unidades de energía mítica.",
+          "Tras absorber al World Devourer Red, sufre una posesión temporal de Energía del Caos que lo lleva a combatir contra Engel, Vercetti, Aenanthe y Dexor antes de purificar la corrupción mediante sus recuerdos."
+        ]
+      },
+      {
+        id: "engel",
+        name: "Engel Nakamura",
+        title: "Portador de Skarnell & Mejor Amigo de Saint",
+        category: "inner-circle",
+        badge: "Vanguardia Mítica",
+        accent: "blue",
+        origin: "The Land of Swords (Vanmar)",
+        artifact: "Skarnell (Espada Mítica de 2 metros)",
+        shortDesc: "Guerrero alto y musculoso de largo cabello blanco. Superviviente del Asedio de Hammerland y el más poderoso de los cuatro aliados bajo el mando de Saint.",
+        details: [
+          "Criado en The Land of Swords, donde la ausencia de electricidad y pólvora obliga a dominar la espada desde la infancia.",
+          "Fue secuestrado por un tirano vendado y forzado a combatir en el Siege of Hammerland hasta desertar y ser elegido por Skarnell en un templo subterráneo.",
+          "En combate puede canalizar energía mítica blanca, igualar golpes supersónicos y volar a velocidades superiores a Mach 13."
+        ]
+      },
+      {
+        id: "dexor",
+        name: "Dexor Deleux",
+        title: "Abuelo de Saint & Antiguo Helliege",
+        category: "inner-circle",
+        badge: "Inmortal / Estratega",
+        accent: "emerald",
+        origin: "Linaje Deleux",
+        artifact: "Tecnología Mítica Artificial, Escudo Esférico y Gafas Tácticas",
+        shortDesc: "Con apariencia de unos 28 años, largo cabello azul y una banda en la frente, es un antiguo portador de The Eye of the Saviour con inmortalidad.",
+        details: [
+          "Rescató a Saint al inicio de la historia montado en una criatura similar a un caimán del tamaño de un caballo.",
+          "Combina su conocimiento histórico como ex-Helliege con armamento avanzado: escudos míticos artificiales, botas propulsoras químicas, balas paralizantes de alto voltaje y redes de Metalmythique.",
+          "Revela al final del Capítulo 3 que todo Helliege debe absorber al menos un World Devourer para hacer evolucionar The Eye of the Saviour."
+        ]
+      },
+      {
+        id: "aenanthe",
+        name: "Aenanthe",
+        title: "Sargento del Ejército & Hechicera (Sorcerer)",
+        category: "inner-circle",
+        badge: "Hechicería Mítica",
+        accent: "amber",
+        origin: "Mythalia / Vanmar",
+        artifact: "Gema Mítica incrustada en su capa/pecho",
+        shortDesc: "Compañera de confianza de Saint que domina cánticos de Mythalia para manipular el espacio, sanar heridas y reconstruir entornos devastados.",
+        details: [
+          "Fue testigo a distancia mediante su videncia mágica de la batalla en la que Saint absorbió al World Devourer.",
+          "Su técnica definitiva 'Shot to the Stars' concentra un haz de energía mítica naranja amplificado cien veces, y junto a Dexor ejecuta el 'Atomic Shot'.",
+          "Posee magia curativa y reconstructora capaz de regenerar flora incinerada y restaurar instalaciones completas junto a los constructores míticos."
+        ]
+      },
+      {
+        id: "vercetti",
+        name: "Vercetti",
+        title: "Líder de la Human Crisis Division",
+        category: "inner-circle",
+        badge: "División de Crisis",
+        accent: "emerald",
+        origin: "Vanmar",
+        artifact: "Sacred Artifact (Barra luminosa regenerativa)",
+        shortDesc: "Joven de aspecto impecable y compostura inquebrantable que viste traje formal tejido mediante cantos creacionales de energía mítica.",
+        details: [
+          "Mantiene la calma y el protocolo incluso en medio de crisis de nivel catastrófico.",
+          "Al partir por la mitad su Sacred Artifact (similar a una barra química luminosa), libera una bruma esmeralda que multiplica su fuerza física cientos de miles de veces y le permite estirar sus extremidades a distancias extremas.",
+          "El artefacto se regenera automáticamente tras ser usado."
+        ]
+      },
+      {
+        id: "kasant",
+        name: "Kasant",
+        title: "Líder de los Sovereigns of Ultra-Space",
+        category: "factions",
+        badge: "Ultra-Space",
+        accent: "blue",
+        origin: "Sovereigns of Ultra-Space",
+        artifact: "Autoridad Militar de los Sectores del Caos",
+        shortDesc: "Militar de alto rango, cínico, impaciente y directo que acude a The Facility para investigar la derrota del World Devourer.",
+        details: [
+          "Comanda a los Sovereigns of Ultra-Space, organización vinculada al cosmos entero.",
+          "Aunque muestra sarcasmo y desconfianza hacia las explicaciones de The Facility, acepta mantener bajo estricta vigilancia todos los sectores conocidos del Caos en la región mientras Saint se recupera."
+        ]
+      },
+      {
+        id: "red",
+        name: "Red (El World Devourer)",
+        title: "Antiguo Amigo de Saint & Entidad Mutada",
+        category: "factions",
+        badge: "Marca del Caos ⊗",
+        accent: "chaos",
+        origin: "Desconocido (Portador de Marca del Caos)",
+        artifact: "Biología de Energía del Caos Pura",
+        shortDesc: "Fue un amigo cercano de Saint incluso antes de que Saint conociera a Engel, pero ocultaba una Marca del Caos desde su nacimiento.",
+        details: [
+          "Según las investigaciones de Dexor, los humanos nacidos con una Marca del Caos cuya alma se corrompe pueden mutar en un World Devourer hecho de Energía del Caos pura.",
+          "Fue derrotado por Saint y absorbido en forma de polvo carmesí dentro de The Eye of the Saviour, intentando poseerlo desde el interior en el Capítulo 3."
+        ]
+      },
+      {
+        id: "deity",
+        name: "Deity",
+        title: "La Deidad Creadora Omnipresente",
+        category: "lore-figures",
+        badge: "Cosmología",
+        accent: "amber",
+        origin: "Energía Primordial",
+        artifact: "Creación de la Chaos Energy y la Mythical Energy",
+        shortDesc: "Dios omnipresente hecho de energía pura que podía crear cualquier cosa mediante su palabra, pero era incapaz de destruir sus propias creaciones.",
+        details: [
+          "Creó a Oeden (Arquitecto del Espacio) y Aegen (Arquitecto del Tiempo) para dar forma al universo.",
+          "Para poder borrar creaciones descontroladas, creó la Chaos Energy y dos Arquitectos del Caos; tras la rebelión del Segundo Arquitecto, creó la Mythical Energy y eligió a la familia Deleux en 1523."
+        ]
+      },
+      {
+        id: "architects",
+        name: "Oeden, Aegen y el Segundo Arquitecto",
+        title: "Los Arquitectos Primordiales",
+        category: "lore-figures",
+        badge: "Cosmología",
+        accent: "chaos",
+        origin: "Creaciones de Deity",
+        artifact: "Leyes del Espacio, Tiempo y Rebelión del Caos",
+        shortDesc: "Oeden (Espacio) y Aegen (Tiempo) establecieron las leyes universales, mientras el Segundo Arquitecto del Caos inició la rebelión contra Deity.",
+        details: [
+          "Oeden y Aegen actuaron como dos hermanos manteniendo el orden cósmico.",
+          "El Segundo Arquitecto del Caos, insatisfecho con tener la mitad del poder de borrado, abandonó a Deity, reunió a otros arquitectos rebeldes, aprendió a crear vida inteligente depredadora y desató los primeros World Devourers."
+        ]
+      },
+      {
+        id: "anthon",
+        name: "Anthon Deleux",
+        title: "El Primer Helliege (Año Terrestre 1523)",
+        category: "lore-figures",
+        badge: "Linaje Deleux",
+        accent: "emerald",
+        origin: "Tierra (Año 1523)",
+        artifact: "Primer portador de The Eye of the Saviour",
+        shortDesc: "Miembro de una humilde familia dedicada por completo a alimentar a su comunidad y desarrollar medicinas que salvarían miles de millones de vidas.",
+        details: [
+          "En el año 1523, Deity reconoció que el linaje Deleux poseía las almas más puras y compatibles con la Mythical Energy en toda la existencia.",
+          "Tras hablar directamente con Deity, Anthon recibió el artefacto divino al que él mismo bautizó como The Eye of the Saviour, recibiendo el título de The Helliege."
+        ]
+      },
+      {
+        id: "leonard",
+        name: "Leonard Deleux",
+        title: "Padre de Saint Deleux",
+        category: "lore-figures",
+        badge: "Gardmund",
+        accent: "emerald",
+        origin: "Gardmund",
+        artifact: "Portador del Ojo Verde Luminiscente",
+        shortDesc: "Hombre alto de cabello castaño y barba prominente con el mismo ojo verde brillante de los Deleux, mortalmente herido durante la caída de Gardmund.",
+        details: [
+          "Aparece en los recuerdos recuperados de Saint dentro de la nave de evacuación de Gardmund cubierto de heridas profundas.",
+          "Aseguró a Saint dentro de la cápsula de Krieger Industries y programó su trayectoria hacia Vanmar antes de marcharse desangrándose."
+        ]
+      },
+      {
+        id: "janelle",
+        name: "Janelle & El Tirano Vendado",
+        title: "Antagonistas del Asedio de Hammerland",
+        category: "lore-figures",
+        badge: "Pasado de Engel",
+        accent: "chaos",
+        origin: "The Land of Swords (Vanmar)",
+        artifact: "Garumedelle (Espada con gema mítica de grado 4)",
+        shortDesc: "La antigua hechicera sanadora Janelle, caída en la locura, y el señor de la guerra vendado que esclavizó a Engel y destruyó Hammerland.",
+        details: [
+          "El tirano cubierto de vendajes clínicos y túnica negra secuestró al joven Engel en Hemfell y empuñó la espada bendita Garumedelle.",
+          "Janelle utilizó un catalizador y una gema mítica de grado seis para alimentar el ariete a vapor y arrasar distritos enteros de Hammerland tras engañar al Gremio de Hechiceros."
+        ]
+      }
+    ];
+
+    const loreData = [
+      {
+        term: "The Eye of the Saviour",
+        category: "relics",
+        tag: "Artefacto Divino",
+        description: "Núcleo mítico divino otorgado por Deity a Anthon Deleux en el año 1523. Capaz de producir miles de millones de unidades de Mythical Energy, actúa como un segundo cerebro mántico para el Helliege y posee transformaciones evolutivas latentes que requieren absorber el núcleo de un World Devourer."
+      },
+      {
+        term: "Skarnell",
+        category: "relics",
+        tag: "Una de las Siete Armas Míticas",
+        description: "Espada consciente de dos metros de hoja negra forjada en una época olvidada con Metalmythique de grado cero y una gema mítica prima de grado cero en su guarda blanca y dorada. Creada para matar World Devourers, borra de la existencia las almas de quienes corta y habla telepáticamente con su portador, Engel Nakamura."
+      },
+      {
+        term: "MN (Mythical Navitas)",
+        category: "cosmology",
+        tag: "Glosario Oficial • Métrica",
+        description: "Unidad métrica formal derivada del latín utilizada para medir unidades estándar de energía mítica concentrada. El vínculo con Skarnell trasciende billones de unidades MN."
+      },
+      {
+        term: "Mythical Energy & Chaos Energy",
+        category: "cosmology",
+        tag: "Fuerzas Primordiales",
+        description: "La Chaos Energy fue creada por Deity para borrar creaciones como una goma mágica; es la esencia de los World Devourers y se identifica con la Marca del Caos (⊗). La Mythical Energy fue forjada posteriormente con poder de creación, manipulación elemental y espacial, siendo la única fuerza capaz de destruir por completo la Chaos Energy."
+      },
+      {
+        term: "Vanmar",
+        category: "world",
+        tag: "Glosario Oficial • Planeta",
+        description: "Nombre del planeta principal donde se desarrollan los acontecimientos de la historia, destino al que fue enviada la cápsula criogénica de Saint tras la destrucción de Gardmund."
+      },
+      {
+        term: "Gardmund",
+        category: "world",
+        tag: "Planeta Natal de Saint",
+        description: "El primer planeta colonizado fuera del sistema solar humano y hogar original de Saint y Leonard Deleux. Fue brutalmente erradicado por un World Devourer bajo las órdenes de un ser superior del Caos."
+      },
+      {
+        term: "The Facility",
+        category: "world",
+        tag: "Glosario Oficial • Base",
+        description: "Residencia privada de Saint y complejo científico avanzado construido con metales míticos, equipado con módulos de investigación especializados (como la cápsula de líquido púrpura de Krieger Industries) y una réplica modernizada casi idéntica de su habitación infantil."
+      },
+      {
+        term: "Mythalia & Mythalian",
+        category: "world",
+        tag: "Glosario Oficial • Continente e Idioma",
+        description: "Mythalia es el gran continente donde se desarrolla la historia principal. Mythalian es tanto el gentilicio originario como el nombre del idioma común regional utilizado en cánticos hechiceros."
+      },
+      {
+        term: "Sistema Temporal de Vanmar (A.C. / P.C.)",
+        category: "world",
+        tag: "Cronología Planetaria",
+        description: "Debido a la masa del continente y las presiones subterráneas de energía mítica, un día completo en Vanmar dura 26 horas, dividido en dos ciclos de 13 horas: A.C. (Ante Culmen, antes del cenit estelar) y P.C. (Post Culmen, después del cenit)."
+      },
+      {
+        term: "Hammercity, Hammerland & Hammerian",
+        category: "world",
+        tag: "Glosario Oficial • Región e Idioma",
+        description: "Hammerland es la majestuosa capital amurallada de Hammercity (cuyos muros megalíticos son visibles desde el espacio), ubicada en The Land of Swords, donde la energía mítica suprime la electricidad y la pólvora. Hammerian es el idioma nativo hablado por todos los habitantes de Hammercity."
+      },
+      {
+        term: "Ul’hammar Wine & The Mytherine",
+        category: "world",
+        tag: "Glosario Oficial • Cultura",
+        description: "Ul’hammar Wine es una bebida antigua y potente cuya receta proviene de una escritura recuperada de la biblioteca en ruinas de la ciudad perdida de Ul’hammar, en Hammercity. Engel la bebe en la taberna The Mytherine de Hemfell antes de ser emboscado."
+      },
+      {
+        term: "Metalmythique & Garumedelle",
+        category: "relics",
+        tag: "Aleaciones y Armas",
+        description: "Metalmythique es una aleación patentada que fusiona hierro y carbono con energía mítica solidificada y cristalizada cosechada en el vacío helado del espacio exterior (usada en grado seis en el ariete de Hammerland y grado cero en Skarnell). Garumedelle es la espada bendita con gema mítica de grado cuatro empuñada por el tirano vendado."
+      }
+    ];
+
+    // =========================================================================
+    // STATE & INTERACTIVITY
+    // =========================================================================
+
+    let isChaosMode = false;
+    let currentChapter = 1;
+    let currentCharFilter = 'all';
+    let currentLoreCategory = 'all';
+
+    function toggleEyeState() {
+      isChaosMode = !isChaosMode;
+      const body = document.body;
+      const iris = document.getElementById('eye-iris');
+      const mythicPupil = document.getElementById('mythic-pupil');
+      const chaosGroup = document.getElementById('chaos-brand-group');
+      const backlight = document.getElementById('eye-backlight');
+      const navDot = document.getElementById('nav-state-dot');
+      const navLabel = document.getElementById('nav-state-label');
+      const navSymbol = document.getElementById('nav-symbol');
+      const heroStatus = document.getElementById('hero-eye-status');
+      const heroCaption = document.getElementById('hero-eye-caption');
+
+      if (isChaosMode) {
+        body.classList.add('chaos-mode');
+        iris.setAttribute('fill', 'url(#irisGradChaos)');
+        mythicPupil.classList.add('opacity-0');
+        chaosGroup.classList.remove('opacity-0');
+        backlight.className = 'absolute inset-4 rounded-full blur-2xl bg-red-600/40 transition-colors duration-700';
+        navDot.className = 'w-2 h-2 rounded-full bg-red-500 animate-ping';
+        navLabel.textContent = 'Chaos Brand ⊗';
+        navSymbol.textContent = '⊗';
+        heroStatus.innerHTML = 'Estado: <strong class="aura-text">Corrupción del Caos (World Devourer ⊗)</strong>';
+        heroCaption.textContent = '«Ambos ojos de Saint se tornaron rojo sangre cuando la esencia del World Devourer Red intentó tomar el control en The Facility.»';
+      } else {
+        body.classList.remove('chaos-mode');
+        iris.setAttribute('fill', 'url(#irisGradMythic)');
+        mythicPupil.classList.remove('opacity-0');
+        chaosGroup.classList.add('opacity-0');
+        backlight.className = 'absolute inset-4 rounded-full blur-2xl bg-emerald-500/30 transition-colors duration-700';
+        navDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        navLabel.textContent = 'Mythic Eye';
+        navSymbol.textContent = '◉';
+        heroStatus.innerHTML = 'Estado: <strong class="aura-text">The Eye of the Saviour (Mythical Energy)</strong>';
+        heroCaption.textContent = '«Núcleo mítico divino legado a Anthon Deleux en el año 1523; capaz de producir miles de millones de unidades de Mythical Navitas (MN).»';
+      }
+    }
+
+    // Chapter Tabs Rendering
+    function selectChapter(num) {
+      currentChapter = num;
+      [1, 2, 3].forEach(id => {
+        const btn = document.getElementById(`tab-ch-${id}`);
+        if (id === num) {
+          btn.className = 'chapter-tab px-5 py-3 rounded-xl font-display font-semibold text-sm border aura-border bg-obsidian text-white shadow-lg transition cursor-pointer flex items-center gap-2';
+        } else {
+          btn.className = 'chapter-tab px-5 py-3 rounded-xl font-display font-semibold text-sm border border-white/10 bg-obsidian/50 text-slate-400 hover:text-white transition cursor-pointer flex items-center gap-2';
+        }
+      });
+
+      const ch = chaptersData[num];
+      const container = document.getElementById('chapter-display');
+      container.innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/10">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider aura-text">
+              <span>${ch.subtitle}</span>
+              <span class="text-slate-600">•</span>
+              <span class="text-slate-300">POV: ${ch.pov}</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1.5">${ch.title}</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${ch.locations.map(loc => `<span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-slate-300">${loc}</span>`).join('')}
+          </div>
+        </div>
+
+        <blockquote class="my-6 p-4 rounded-xl bg-void/70 border-l-2 aura-border font-mono text-xs sm:text-sm text-slate-200 italic">
+          ${ch.quote}
+        </blockquote>
+
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8">
+          ${ch.summary}
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          ${ch.beats.map((b, idx) => `
+            <div class="p-5 rounded-xl bg-void/60 border border-white/5 hover:border-white/15 transition flex flex-col justify-between">
+              <div>
+                <div class="font-mono text-xs aura-text mb-1.5">Acto 0${idx + 1}</div>
+                <h4 class="font-display font-bold text-base text-white mb-2">${b.heading}</h4>
+                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${b.text}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <span class="text-xs text-slate-400">¿Quieres leer este capítulo completo con todos sus diálogos originales?</span>
+          <a href="https://www.wattpad.com/story/412482920-the-helliege-preview" target="_blank" rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-orange-500/90 hover:bg-orange-500 transition flex items-center gap-2">
+            <span>Continuar lectura en Wattpad</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // Characters Rendering & Filtering
+    function filterCharacters(cat) {
+      currentCharFilter = cat;
+      document.querySelectorAll('.char-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === cat) {
+          btn.className = 'char-filter-btn px-4 py-2 rounded-full text-xs font-mono border aura-border bg-obsidian text-white cursor-pointer transition';
+        } else {
+          btn.className = 'char-filter-btn px-4 py-2 rounded-full text-xs font-mono border border-white/10 bg-obsidian/50 text-slate-400 hover:text-white cursor-pointer transition';
+        }
+      });
+      renderCharacters();
+    }
+
+    function getAccentBadgeClass(accent) {
+      switch (accent) {
+        case 'emerald': return 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30';
+        case 'blue': return 'bg-blue-500/10 text-blue-300 border-blue-500/30';
+        case 'amber': return 'bg-amber-500/10 text-amber-300 border-amber-500/30';
+        case 'chaos': return 'bg-red-500/10 text-red-300 border-red-500/30';
+        default: return 'bg-white/10 text-slate-300 border-white/20';
+      }
+    }
+
+    function renderCharacters() {
+      const grid = document.getElementById('characters-grid');
+      const filtered = currentCharFilter === 'all'
+        ? charactersData
+        : charactersData.filter(c => c.category === currentCharFilter);
+
+      grid.innerHTML = filtered.map(char => `
+        <article onclick="openCharModal('${char.id}')"
+          class="aura-card rounded-2xl p-6 cursor-pointer flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono border ${getAccentBadgeClass(char.accent)}">
+                ${char.badge}
+              </span>
+              <span class="text-xs font-mono text-slate-500 group-hover:text-white transition flex items-center gap-1">
+                <span>Ficha</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+
+            <h3 class="font-display font-bold text-xl text-white group-hover:aura-text transition">${char.name}</h3>
+            <p class="text-xs font-mono text-slate-400 mt-0.5">${char.title}</p>
+
+            <p class="mt-4 text-sm text-slate-300 leading-relaxed">
+              ${char.shortDesc}
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-white/5 text-xs text-slate-400 space-y-1">
+            <div><strong class="text-slate-200">Origen:</strong> ${char.origin}</div>
+            <div><strong class="text-slate-200">Reliquia / Rol:</strong> ${char.artifact}</div>
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openCharModal(id) {
+      const char = charactersData.find(c => c.id === id);
+      if (!char) return;
+      const modal = document.getElementById('char-modal');
+      const content = document.getElementById('char-modal-content');
+
+      content.innerHTML = `
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-mono border ${getAccentBadgeClass(char.accent)} mb-3">
+          ${char.badge}
+        </span>
+        <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">${char.name}</h3>
+        <p class="font-mono text-xs sm:text-sm aura-text mt-1">${char.title}</p>
+
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-void/80 border border-white/10 text-xs">
+          <div>
+            <span class="text-slate-500 block font-mono uppercase">Procedencia</span>
+            <span class="text-slate-200 font-medium text-sm">${char.origin}</span>
+          </div>
+          <div>
+            <span class="text-slate-500 block font-mono uppercase">Artefacto / Habilidad</span>
+            <span class="text-slate-200 font-medium text-sm">${char.artifact}</span>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <h4 class="font-display font-semibold text-sm uppercase tracking-wider text-slate-300 mb-3">
+            Registro Verificado en el Preview (Cap. I–III)
+          </h4>
+          <ul class="space-y-3">
+            ${char.details.map(item => `
+              <li class="flex items-start gap-2.5 text-sm text-slate-300 leading-relaxed">
+                <span class="aura-text mt-1">◆</span>
+                <span>${item}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCharModal() {
+      const modal = document.getElementById('char-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'char-modal') closeCharModal();
+    }
+
+    // Lore & Glossary Rendering
+    function setLoreCategory(cat) {
+      currentLoreCategory = cat;
+      document.querySelectorAll('.lore-cat-btn').forEach(btn => {
+        if (btn.dataset.loreCat === cat) {
+          btn.className = 'lore-cat-btn px-3.5 py-2 rounded-xl text-xs font-mono border aura-border bg-obsidian text-white cursor-pointer transition';
+        } else {
+          btn.className = 'lore-cat-btn px-3.5 py-2 rounded-xl text-xs font-mono border border-white/10 bg-obsidian/50 text-slate-400 hover:text-white cursor-pointer transition';
+        }
+      });
+      renderLore();
+    }
+
+    function renderLore() {
+      const query = document.getElementById('lore-search').value.toLowerCase().trim();
+      const grid = document.getElementById('lore-grid');
+
+      const filtered = loreData.filter(item => {
+        const matchesCat = currentLoreCategory === 'all' || item.category === currentLoreCategory;
+        const matchesText = item.term.toLowerCase().includes(query) ||
+                            item.description.toLowerCase().includes(query) ||
+                            item.tag.toLowerCase().includes(query);
+        return matchesCat && matchesText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 rounded-2xl bg-obsidian/50 border border-white/10">
+            <p class="text-slate-400 text-sm">No se encontraron términos verificados para "<span class="text-white">${query}</span>".</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="aura-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider aura-text">${item.tag}</span>
+            </div>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-white">${item.term}</h3>
+            <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">${item.description}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Copy Wattpad Link using execCommand fallback
+    function copyWattpadLink() {
+      const url = "https://www.wattpad.com/story/412482920-the-helliege-preview";
+      const tempInput = document.createElement("input");
+      tempInput.value = url;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showToast("Enlace de Wattpad copiado al portapapeles");
+      } catch (err) {
+        showToast("Enlace: " + url);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast-msg");
+      document.getElementById("toast-text").textContent = message;
+      toast.classList.remove("translate-y-20", "opacity-0");
+      setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0");
+      }, 3000);
+    }
+
+    // =========================================================================
+    // COSMIC PARTICLE CANVAS (Adapts dynamically to Mythic vs Chaos State)
+    // =========================================================================
+    function initCosmosCanvas() {
+      const canvas = document.getElementById('cosmos-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height, particles;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function createParticles() {
+        const count = Math.min(Math.floor((width * height) / 14000), 95);
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.8 + 0.4,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: -Math.random() * 0.35 - 0.08,
+            alpha: Math.random() * 0.7 + 0.2,
+            isEnergyMote: Math.random() > 0.65
+          });
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (let p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.y < -10) p.y = height + 10;
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+
+          if (p.isEnergyMote) {
+            ctx.fillStyle = isChaosMode
+              ? `rgba(239, 68, 68, ${p.alpha})`
+              : `rgba(16, 185, 129, ${p.alpha})`;
+          } else {
+            ctx.fillStyle = `rgba(203, 213, 225, ${p.alpha * 0.65})`;
+          }
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', () => {
+        resize();
+        createParticles();
+      });
+
+      resize();
+      createParticles();
+      animate();
+    }
+
+    // IntersectionObserver for Scroll Animations
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    // Keyboard support for Eye toggle & Modal Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeCharModal();
+      if (e.key === 'Enter' && document.activeElement.id === 'eye-container') {
+        toggleEyeState();
+      }
+    });
+
+    // Initialize everything on load
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      selectChapter(1);
+      renderCharacters();
+      renderLore();
+      initCosmosCanvas();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
